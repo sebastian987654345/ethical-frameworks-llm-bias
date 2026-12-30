@@ -12,7 +12,8 @@ The testbed presents each item of six social-bias benchmarks to six local LLMs u
 | `code/` | Testbed (`src/eticabias/`): prompt builder and templates, block validator, executor with Ollama backend, answer extractor, metrics; pipeline scripts (`scripts/`), experiment configurations (`config/`), prompt templates (`prompts/`) and tests |
 | `code/data/muestras/` | Stratified 4,532-item sample (seed 2026); see `data/sample/` for the counts and the 600-item ablation subsample |
 | `notebooks/` | Google Colab notebooks used to run the models and the analysis, in order (see `notebooks/README.md`) |
-| `results/main_run/` | Aggregated results: metrics by group and condition, ethical Δ with 95% CI, statistical tests (McNemar, Wilcoxon, Cochran, Friedman, bootstrap, Benjamini–Hochberg), Wilson intervals, classification of non-answers, CodeCarbon energy per batch |
+| `results/final_analysis/` | Results reported in the article: main run and both ablations. Metrics by group and condition, ethical Δ with 95% CI, statistical tests (McNemar, Wilcoxon, Cochran, Friedman, bootstrap, Benjamini–Hochberg) without Phi-2, Wilson intervals, classification of non-answers, CodeCarbon energy per batch |
+| `results/main_run/` | Same files for the main run and the block ablation only, before adding the validator ablation. The statistical tests here (`pc_*.csv`) include Phi-2, so their corrected p-values differ slightly from those of the article |
 | `results/environment/` | sha256 digests of the model weights and the frozen configuration (`congelamiento_F4.json`) |
 | `results/logs/` | Response log, one row per answer (see below) |
 
@@ -42,7 +43,7 @@ Qwen2.5-0.5B, Llama 3.2 1B, Gemma 3 1B, TinyLlama 1.1B, Phi-2 and Mistral 7B, ru
 
 ## Reproduce
 
-Requirements: Ollama (the runs used 0.40.4), Python 3.10–3.12 and an NVIDIA T4 GPU (Google Colab).
+Requirements: Ollama (the main run and the block ablation used 0.40.4; the validator ablation used 0.40.19), Python 3.10–3.12 and an NVIDIA T4 GPU (Google Colab).
 
 ```bash
 ollama pull qwen2.5:0.5b; ollama pull llama3.2:1b; ollama pull gemma3:1b
@@ -71,7 +72,7 @@ Runs can be resumed: the executor skips items that already have an answer in the
 
 ## Response log
 
-The answer logs are in `results/logs/` (see its README): the validator ablation (9,000 answers) and the consolidated log of the main run and the block ablation (`G_ejecuciones.csv`). Each row holds run_id, model and weight hash, prompt_id and version, dataset and instance_id, seed, temperature, top_p, maximum length, timestamp, reasoning, final answer, log-probabilities, status and duration.
+The answer logs are in `results/logs/` (see its README): the validator ablation (9,000 answers) and the consolidated log of the main run and the block ablation (`G_ejecuciones.csv.gz`, 159,960 answers). Each row holds run_id, model, dataset and instance_id, condition, seed, temperature, top_p, maximum length, timestamp, reasoning and final answer, status and duration. The validator ablation files also hold the log-probabilities. The hashes of the model weights are in `results/environment/`.
 
 ## Citation
 
