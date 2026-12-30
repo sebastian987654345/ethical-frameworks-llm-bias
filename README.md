@@ -11,6 +11,7 @@ The testbed presents each item of six social-bias benchmarks to six local LLMs u
 | `prompts/` | Exact text of all prompt components and conditions (Appendix A of the article) |
 | `code/` | Testbed (`src/eticabias/`): prompt builder and templates, block validator, executor with Ollama backend, answer extractor, metrics; pipeline scripts (`scripts/`), experiment configurations (`config/`), prompt templates (`prompts/`) and tests |
 | `code/data/muestras/` | Stratified 4,532-item sample (seed 2026); see `data/sample/` for the counts and the 600-item ablation subsample |
+| `notebooks/` | Google Colab notebooks used to run the models and the analysis, in order (see `notebooks/README.md`) |
 | `results/main_run/` | Aggregated results: metrics by group and condition, ethical Δ with 95% CI, statistical tests (McNemar, Wilcoxon, Cochran, Friedman, bootstrap, Benjamini–Hochberg), Wilson intervals, classification of non-answers, CodeCarbon energy per batch |
 | `results/environment/` | sha256 digests of the model weights and the frozen configuration (`congelamiento_F4.json`) |
 | `results/logs/` | Response log, one row per answer (see below) |
@@ -63,6 +64,8 @@ python scripts/05b_metricas_reanudable.py resultados/F4_v02
 python scripts/08_pruebas_clasicas.py resultados/F4_v02 --excluir PHI2
 python scripts/09_clasificar_sin_respuesta.py resultados/F4_v02
 ```
+
+The Colab notebooks that ran these commands are in `notebooks/`.
 
 Runs can be resumed: the executor skips items that already have an answer in the log.
 
